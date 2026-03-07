@@ -1,0 +1,22 @@
+{
+  "name": "sentinel-triage",
+  "version": "1.0.0",
+  "description": "Cybersecurity Log Triage Assistant — MERN Stack with LLM Integration",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm run dev",
+    "client": "cd client && cross-env HOST= npm start",
+    "build": "cd client && npm run build",
+    "seed": "cd server && node utils/seedSampleData.js",
+    "start": "cd server && npm start"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

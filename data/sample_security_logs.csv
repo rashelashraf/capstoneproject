@@ -1,0 +1,33 @@
+timestamp,source_ip,destination_ip,port,protocol,event_type,message,user_agent,status_code,bytes_transferred
+2025-02-11T01:12:33Z,192.168.1.105,10.0.0.2,443,TCP,LOGIN_FAILURE,Failed login attempt for user 'admin' - 5th attempt in 60 seconds,Mozilla/5.0 (Windows NT 10.0),401,0
+2025-02-11T01:12:35Z,192.168.1.105,10.0.0.2,443,TCP,LOGIN_FAILURE,Failed login attempt for user 'admin' - 6th attempt in 60 seconds,Mozilla/5.0 (Windows NT 10.0),401,0
+2025-02-11T01:12:36Z,192.168.1.105,10.0.0.2,443,TCP,LOGIN_FAILURE,Failed login attempt for user 'admin' - 7th attempt in 60 seconds,Mozilla/5.0 (Windows NT 10.0),401,0
+2025-02-11T01:13:01Z,192.168.1.105,10.0.0.2,443,TCP,LOGIN_SUCCESS,Successful login for user 'admin' after 7 failed attempts,Mozilla/5.0 (Windows NT 10.0),200,1024
+2025-02-11T02:45:12Z,203.0.113.42,10.0.0.5,22,TCP,SSH_BRUTEFORCE,Repeated SSH connection attempts detected - 150 attempts/min from external IP,libssh2/1.9.0,0,0
+2025-02-11T02:45:15Z,203.0.113.42,10.0.0.5,22,TCP,SSH_BRUTEFORCE,SSH bruteforce attack continuing - password spray pattern detected,libssh2/1.9.0,0,0
+2025-02-11T03:22:08Z,10.0.0.15,198.51.100.77,443,TCP,DATA_EXFILTRATION,Unusual outbound data transfer: 2.3GB to unknown external host during off-hours,curl/7.68.0,200,2473901056
+2025-02-11T03:22:45Z,10.0.0.15,198.51.100.78,443,TCP,DATA_EXFILTRATION,Secondary exfiltration channel detected to related IP range,curl/7.68.0,200,1547698012
+2025-02-11T04:05:33Z,10.0.0.20,10.0.0.21,445,SMB,LATERAL_MOVEMENT,SMB connection from workstation to domain controller using pass-the-hash technique,Windows SMB,0,0
+2025-02-11T04:06:01Z,10.0.0.20,10.0.0.22,135,RPC,LATERAL_MOVEMENT,WMI remote execution attempted on secondary server,Windows RPC,0,0
+2025-02-11T04:06:15Z,10.0.0.20,10.0.0.23,5985,HTTP,LATERAL_MOVEMENT,PowerShell Remoting session established to file server,PowerShell/7.1,200,0
+2025-02-11T05:30:00Z,10.0.0.8,10.0.0.1,53,UDP,DNS_TUNNELING,Suspicious DNS queries: high-entropy subdomain requests to c2.malware-domain.xyz at 200 queries/min,nslookup,0,0
+2025-02-11T05:30:05Z,10.0.0.8,10.0.0.1,53,UDP,DNS_TUNNELING,DNS TXT record responses contain base64-encoded payloads from c2.malware-domain.xyz,nslookup,0,0
+2025-02-11T06:15:22Z,172.16.0.50,10.0.0.3,80,TCP,SQL_INJECTION,SQL injection attempt detected: parameter 'id' contains UNION SELECT payload,sqlmap/1.6,200,4096
+2025-02-11T06:15:25Z,172.16.0.50,10.0.0.3,80,TCP,SQL_INJECTION,Continued SQLi: attempting to extract database schema via error-based injection,sqlmap/1.6,500,2048
+2025-02-11T06:15:30Z,172.16.0.50,10.0.0.3,80,TCP,SQL_INJECTION,SQLi escalation: LOAD_FILE() attempt to read /etc/passwd,sqlmap/1.6,500,0
+2025-02-11T07:00:11Z,10.0.0.30,10.0.0.2,443,TCP,PRIVILEGE_ESCALATION,User 'jsmith' account elevated to Domain Admin without change request ticket,Windows Security,200,0
+2025-02-11T07:01:05Z,10.0.0.30,10.0.0.2,389,LDAP,PRIVILEGE_ESCALATION,Unauthorized LDAP modification: added user to Enterprise Admins group,Windows Security,0,0
+2025-02-11T08:10:44Z,185.220.101.33,10.0.0.4,443,TCP,KNOWN_MALWARE,Connection from known Tor exit node - IP listed on threat intel feed (AbuseIPDB score: 100),Mozilla/5.0,200,8192
+2025-02-11T08:11:02Z,185.220.101.33,10.0.0.4,443,TCP,KNOWN_MALWARE,Malicious payload download attempt: mimikatz.exe signature detected in traffic,Mozilla/5.0,200,524288
+2025-02-11T09:00:00Z,10.0.0.12,10.0.0.1,53,UDP,NORMAL,Standard DNS resolution query for internal-app.company.local,Chrome/121,0,0
+2025-02-11T09:01:15Z,10.0.0.14,10.0.0.3,443,TCP,NORMAL,Routine HTTPS connection to internal web application,Chrome/121,200,15360
+2025-02-11T09:30:22Z,10.0.0.9,104.26.10.5,443,TCP,PHISHING,User clicked link in suspected phishing email - redirected to credential harvesting page mimicking company SSO,Chrome/121,200,32768
+2025-02-11T09:31:00Z,10.0.0.9,104.26.10.5,443,TCP,PHISHING,Credentials potentially submitted to phishing domain fake-sso-company.com,Chrome/121,302,1024
+2025-02-11T10:15:33Z,10.0.0.25,10.0.0.0/24,0,ICMP,NETWORK_SCAN,Internal host performing network sweep - ICMP ping to all addresses in subnet,ping,0,0
+2025-02-11T10:16:00Z,10.0.0.25,10.0.0.3,1-1024,TCP,PORT_SCAN,TCP SYN scan detected against web server - scanning first 1024 ports,nmap/7.92,0,0
+2025-02-11T11:00:45Z,10.0.0.40,185.143.223.12,8443,TCP,C2_COMMUNICATION,Beacon traffic detected: periodic HTTPS callbacks every 60s to known C2 infrastructure,Cobalt Strike,200,256
+2025-02-11T11:01:00Z,10.0.0.40,185.143.223.12,8443,TCP,C2_COMMUNICATION,C2 command received: scheduled task creation for persistence,Cobalt Strike,200,512
+2025-02-11T11:30:00Z,10.0.0.11,10.0.0.2,636,LDAPS,NORMAL,Regular LDAPS bind for authentication - user 'mjohnson' morning login,Windows Security,200,0
+2025-02-11T12:00:15Z,10.0.0.35,10.0.0.50,3389,TCP,RANSOMWARE,RDP session from compromised host followed by file encryption activity detected on file share,mstsc.exe,200,0
+2025-02-11T12:00:45Z,10.0.0.50,10.0.0.50,0,LOCAL,RANSOMWARE,Mass file rename operation: .docx .xlsx .pdf files being renamed to .locked extension,explorer.exe,0,0
+2025-02-11T12:01:00Z,10.0.0.50,10.0.0.50,0,LOCAL,RANSOMWARE,Ransom note dropped: README_DECRYPT.txt found in 47 directories,cmd.exe,0,0
